@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mama Birthday 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #fde2e4, #fff);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease;
+        }
+
+        .fade.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h1, h2 {
+            font-family: 'Playfair Display', serif;
+            color: #c9184a;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto;
+            line-height: 1.8;
+        }
+
+        .heart {
+            font-size: 2rem;
+            animation: float 3s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        .date {
+            margin-top: 15px;
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        footer {
+            padding: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Section 1 -->
+    <section>
+        <div class="fade">
+            <h1>POV:</h1>
+            <p>
+                I wanted to give you something<br>
+                more than just a story…
+            </p>
+            <div class="heart">💗</div>
+        </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section>
+        <div class="fade">
+            <h2>Dear Mama,</h2>
+            <p>
+                Every moment with you feels special.  
+                Your smile, your voice, and the way you make everything feel warm  
+                means more to me than you know.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section>
+        <div class="fade">
+            <p>
+                I may not say it every day,  
+                but you are my favorite person,  
+                my comfort, and my happiness.
+            </p>
+            <div class="heart">🌸</div>
+        </div>
+    </section>
+
+    <!-- Section 4 -->
+    <section>
+        <div class="fade">
+            <h2>Happy Birthday 🎂</h2>
+            <h1>Mama 💕</h1>
+            <p>
+                I hope today brings you as much joy  
+                as you bring into my life every single day.
+            </p>
+            <div class="date">2.1.2006</div>
+        </div>
+    </section>
+
+    <footer>
+        Made with love 💖
+    </footer>
+
+    <script>
+        const fades = document.querySelectorAll('.fade');
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.3 });
+
+        fades.forEach(fade => observer.observe(fade));
+    </script>
+
+</body>
+</html>
